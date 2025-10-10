@@ -50,6 +50,7 @@ RUN apt-get update \
     && apt install --yes bash curl dnsutils libpq-dev libsecp256k1-dev libsodium-dev libhiredis-dev \
     && rm -rf /var/lib/{apt,dpkg,cache,log}/
 
+COPY --from=cpp-builder /app/build/ton-marker/libton-marker* /usr/lib/
 COPY --from=go-builder /go/app/ton-index-go /usr/local/bin/ton-index-go
 COPY ton-index-go/entrypoint.sh /app/entrypoint.sh
 
